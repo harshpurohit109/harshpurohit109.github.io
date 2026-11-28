@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Harsh Purohit | Portfolio</title>
+  <title>Harsh Purohit — Portfolio</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --text: #f8fafc;
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-hover: #1a2338;
+      --border: #232f48;
+      --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.15);
     }
 
     * {
@@ -19,136 +22,337 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding: 2rem 1.25rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 720px;
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .nav-inner {
+      max-width: 900px;
       margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    header {
-      padding: 3rem 0 2rem;
-      border-bottom: 1px solid #334155;
-    }
-
-    h1 {
-      font-size: 2.25rem;
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
       letter-spacing: -0.02em;
     }
 
-    .tagline {
+    .logo span {
       color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
       font-weight: 500;
-      margin-top: 0.35rem;
+      transition: color 0.2s;
     }
 
-    .bio {
-      color: var(--muted);
-      margin-top: 1rem;
+    .nav-links a:hover {
+      color: var(--text);
     }
 
-    section {
-      margin-top: 2.5rem;
+    /* Layout Container */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
     }
 
-    h2 {
-      font-size: 1.15rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
+    /* Hero Section */
+    .hero {
+      padding: 5.5rem 0 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-glow);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-size: clamp(2.25rem, 5vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
       margin-bottom: 1rem;
     }
 
-    .projects {
-      display: grid;
+    .hero p {
+      color: var(--muted);
+      font-size: 1.125rem;
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    .cta-group {
+      display: flex;
       gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0f19;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: #334155;
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Skills Pills */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .skill-tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      color: var(--text);
+    }
+
+    /* Project Cards */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
     }
 
     .card {
       background: var(--surface);
-      padding: 1.25rem;
-      border-radius: 8px;
-      border: 1px solid #334155;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
     }
 
     .card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.35rem;
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
     }
 
     .card p {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      margin-bottom: 1.25rem;
     }
 
-    .links {
+    .card-tags {
       display: flex;
-      gap: 1.25rem;
+      gap: 0.5rem;
       flex-wrap: wrap;
+      margin-bottom: 1.25rem;
     }
 
-    a {
+    .card-tags span {
+      font-size: 0.75rem;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .card-link {
       color: var(--accent);
       text-decoration: none;
-      font-weight: 500;
+      font-size: 0.9rem;
+      font-weight: 600;
     }
 
-    a:hover {
+    .card-link:hover {
       text-decoration: underline;
     }
 
+    /* Footer */
     footer {
-      margin-top: 4rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid #334155;
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 0;
+      text-align: center;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.875rem;
     }
   </style>
 </head>
 <body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo">Harsh<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
   <div class="container">
-    <header>
-      <h1>Harsh Purohit</h1>
-      <p class="tagline">Designer &amp; Developer</p>
-      <p class="bio">
-        Welcome to my corner of the web. I build clean, functional digital experiences.
-        This page is currently live as a test deployment on GitHub Pages.
+    <header class="hero">
+      <span class="badge">Available for Opportunities</span>
+      <h1>Hi, I'm Harsh Purohit.</h1>
+      <p>
+        I design and build clean, user-focused digital products and web experiences.
+        Welcome to my portfolio landing page.
       </p>
+      <div class="cta-group">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="https://github.com/harshpurohit109" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Profile</a>
+      </div>
     </header>
 
-    <section>
-      <h2>Projects</h2>
-      <div class="projects">
-        <div class="card">
-          <h3>Project One</h3>
-          <p>A brief description of what this project does and the tools used to build it.</p>
-        </div>
-        <div class="card">
-          <h3>Project Two</h3>
-          <p>Another featured piece of work, case study, or experiment you want to highlight.</p>
-        </div>
+    <section id="about">
+      <h2 class="section-title">About &amp; Skills</h2>
+      <p class="section-subtitle">Tools, technologies, and disciplines I work with.</p>
+      <div class="skills-grid">
+        <span class="skill-tag">HTML5 &amp; CSS3</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">UI/UX Design</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Data &amp; Analytics</span>
+        <span class="skill-tag">Git &amp; GitHub</span>
       </div>
     </section>
 
-    <section>
-      <h2>Connect</h2>
-      <div class="links">
-        <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:hello@example.com">Email</a>
+    <section id="projects">
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-subtitle">A few things I've built and experimented with.</p>
+      <div class="projects-grid">
+        <article class="card">
+          <div>
+            <h3>Project Alpha</h3>
+            <p>A brief overview of the problem solved, your approach, and the impact of this project.</p>
+            <div class="card-tags">
+              <span>HTML/CSS</span>
+              <span>JavaScript</span>
+            </div>
+          </div>
+          <a href="https://github.com/harshpurohit109" target="_blank" rel="noopener" class="card-link">View Repository &rarr;</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Project Beta</h3>
+            <p>A data visualization, web app, or creative design case study highlighted on your site.</p>
+            <div class="card-tags">
+              <span>Python</span>
+              <span>Design</span>
+            </div>
+          </div>
+          <a href="https://github.com/harshpurohit109" target="_blank" rel="noopener" class="card-link">View Repository &rarr;</a>
+        </article>
       </div>
     </section>
 
-    <footer>
-      &copy; 2026 Harsh Purohit. Built with HTML &amp; CSS.
-    </footer>
+    <section id="contact">
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="section-subtitle">Feel free to reach out for collaborations or just to say hello.</p>
+      <div class="cta-group">
+        <a href="mailto:hello@example.com" class="btn btn-primary">Send an Email</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
+      </div>
+    </section>
   </div>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Harsh Purohit. Hosted on GitHub Pages.
+    </div>
+  </footer>
+
 </body>
 </html>
